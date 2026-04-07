@@ -1,0 +1,182 @@
+[
+  {
+    "id": 1,
+    "name": "Red Printed T-shirt",
+    "price": 499,
+    "rating": 4,
+    "tag": "featured",
+    "category": "tshirts",
+    "img": "https://sakibtai.github.io/Online-shopping-website/product-1.jpg"
+  },
+  {
+    "id": 2,
+    "name": "HRX Black Shoes",
+    "price": 599,
+    "rating": 5,
+    "tag": "featured",
+    "category": "bottomwear",
+    "img": "https://sakibtai.github.io/Online-shopping-website/product-2.jpg"
+  },
+  {
+    "id": 3,
+    "name": "Cargo Track Pants",
+    "price": 1299,
+    "rating": 4,
+    "tag": "featured",
+    "category": "bottomwear",
+    "img": "https://sakibtai.github.io/Online-shopping-website/product-3.jpg"
+  },
+  {
+    "id": 4,
+    "name": "Blue Polo T-shirt",
+    "price": 999,
+    "rating": 3,
+    "tag": "featured",
+    "category": "tshirts",
+    "img": "https://sakibtai.github.io/Online-shopping-website/product-4.jpg"
+  },
+  {
+    "id": 5,
+    "name": "Grey High Sports shoes",
+    "price": 449,
+    "rating": 4,
+    "tag": "latest",
+    "category": "bottomwear",
+    "img": "https://sakibtai.github.io/Online-shopping-website/product-5.jpg"
+  },
+  {
+    "id": 6,
+    "name": "Performance Polo",
+    "price": 699,
+    "rating": 5,
+    "tag": "latest",
+    "category": "tshirts",
+    "img": "https://sakibtai.github.io/Online-shopping-website/product-6.jpg"
+  },
+  {
+    "id": 7,
+    "name": "3 Pair of socks",
+    "price": 1199,
+    "rating": 3,
+    "tag": "latest",
+    "category": "bottomwear",
+    "img": "https://sakibtai.github.io/Online-shopping-website/product-7.jpg"
+  },
+  {
+    "id": 8,
+    "name": "Fossil Black Watch",
+    "price": 1499,
+    "rating": 4,
+    "tag": "latest",
+    "category": "tshirts",
+    "img": "https://sakibtai.github.io/Online-shopping-website/product-8.jpg"
+  },
+  {
+    "id": 9,
+    "name": "Athletic Watch",
+    "price": 399,
+    "rating": 5,
+    "tag": "latest",
+    "category": "tshirts",
+    "img": "https://sakibtai.github.io/Online-shopping-website/product-9.jpg"
+  },
+  {
+    "id": 10,
+    "name": "HRX Sprint Shoes",
+    "price": 1399,
+    "rating": 4,
+    "tag": "latest",
+    "category": "bottomwear",
+    "img": "https://sakibtai.github.io/Online-shopping-website/product-10.jpg"
+  },
+  {
+    "id": 11,
+    "name": "Grey Light Shoes",
+    "price": 849,
+    "rating": 5,
+    "tag": "latest",
+    "category": "bottomwear",
+    "img": "https://sakibtai.github.io/Online-shopping-website/product-11.jpg"
+  },
+  {
+    "id": 12,
+    "name": "Black Track Pant",
+    "price": 549,
+    "rating": 3,
+    "tag": "latest",
+    "category": "bottomwear",
+    "img": "https://sakibtai.github.io/Online-shopping-website/product-12.jpg"
+  },
+  {
+  "id": 13,
+  "name": "Google smart watch",
+  "price": 4999,
+  "rating": 4,
+  "tag": "latest",
+  "category": "tshirts",
+  "img": "product-13.jpg"
+},
+{
+  "id": 14,
+  "name": "Sparx Sport shoes",
+  "price": 1799,
+  "rating": 5,
+  "tag": "latest",
+  "category": "bottomwear",
+  "img": "product-14.png"
+},
+{
+  "id": 15,
+  "name": "URBAN Grey T-shirt",
+  "price": 1299,
+  "rating": 4,
+  "tag": "latest",
+  "category": "tshirts",
+  "img": "product-15.jpg"
+},
+{
+  "id": 16,
+  "name": "Loose Black Trouser",
+  "price": 1499,
+  "rating": 5,
+  "tag": "latest",
+  "category": "bottomwear",
+  "img": "product-16.jpg"
+},
+{
+  "id": 17,
+  "name": "Dark Brown Track",
+  "price": 899,
+  "rating": 4,
+  "tag": "latest",
+  "category": "bottomwear",
+  "img": "product-17.png"
+},
+{
+  "id": 18,
+  "name": "Fireboult Smartwatch",
+  "price": 2399,
+  "rating": 5,
+  "tag": "latest",
+  "category": "tshirts",
+  "img": "product-18.png"
+},
+{
+  "id": 19,
+  "name": "Mamba Sparx Shoes",
+  "price": 5499,
+  "rating": 5,
+  "tag": "latest",
+  "category": "bottomwear",
+  "img": "product-19.jpg"
+},
+{
+  "id": 20,
+  "name": "Urban Washed T-shirt",
+  "price": 1099,
+  "rating": 5,
+  "tag": "latest",
+  "category": "tshirts",
+  "img": "product-20.png"
+}
+]

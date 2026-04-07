@@ -1,0 +1,652 @@
+<html>
+<head>
+	<title>Account - Red Store</title>
+	<meta name="viewport" content="width=device-width,initial-scale=1.0">
+	<script src="jquery-3_7_1_min.js"></script>
+	<style>
+	* { 
+	margin: 0;
+	padding: 0;
+	box-sizing: border-box; 
+	}
+	
+	body { 
+	font-family: 'poppins', sans-serif;
+	}
+	
+	a { 
+	text-decoration: none;
+
+	color: dimgray; }
+	
+	p { 
+	color: dimgray;
+	}
+	
+	.container {
+	max-width: 1300px;
+	margin: auto; 
+	padding: 0 25px;
+	}
+	
+	ul { 
+	list-style: none;
+	}
+	
+	.navbar { 
+	display: flex;
+	align-items: center; 
+	padding: 20px; 
+	}
+	
+	nav { 
+	flex: 1; 
+	text-align: right;
+	}
+	
+	
+	nav ul { 
+	display: inline-block;
+	}
+	
+	nav ul li { 
+	display: inline-block; 
+	margin-right: 20px; 
+	}
+	
+	nav ul li a { 
+	color: dimgray; 
+	}
+	
+	nav ul li a:hover { 
+	color: tomato;
+	}
+	
+	.menu-icon {
+	width: 28px; 
+	margin-left: 20px;
+	display: none;
+	cursor: pointer; 
+	}
+	
+	.cart-wrap {
+	position: relative;
+	display: inline-block;
+	}
+	
+	#cart-badge {
+	position: absolute; 
+	top: -8px;
+	right: -8px;
+	background: tomato; 
+	color: white; 
+	font-size: 10px; 
+	width: 18px;
+	height: 18px;
+	border-radius: 50%; 
+	display: none;
+	align-items: center;
+	justify-content: center; 
+	font-weight: 700; 
+	}
+	
+	.btn { 
+	display: inline-block; 
+	background: tomato; 
+	color: white;
+	padding: 10px 30px;
+	margin: 10px 0; 
+	border-radius: 30px; 
+	transition: background 0.5s; 
+	border: none; 
+	cursor: pointer; 
+	font-family: 'poppins', sans-serif; 
+	font-size: 15px;
+	width: 100%; 
+	text-align: center; 
+	}
+	
+	.btn:hover { 
+	background: saddlebrown; 
+	color: white; 
+	}
+	
+	.account-page { 
+	background: radial-gradient(white, mistyrose); 
+	min-height: calc(100vh - 80px); 
+	display: flex; 
+	align-items: center; 
+	justify-content: center; 
+	padding: 60px 20px;
+	}
+	
+	.account-box { 
+	background: white; 
+	border-radius: 12px; 
+	box-shadow: 0 0 30px rgba(0,0,0,0.1); 
+	width: 100%; 
+	max-width: 440px; 
+	padding: 40px; 
+	}
+	
+	.account-box h2 { 
+	text-align: center; 
+	font-size: 26px; 
+	color: #333;
+	margin-bottom: 6px; 
+	}
+	
+	.account-box .subtitle { 
+	text-align: center; 
+	font-size: 13px; 
+	color: silver;
+	margin-bottom: 28px;
+	}
+	
+	.tab-btns {
+	display: flex;
+	border-bottom: 2px solid whitesmoke;
+	margin-bottom: 28px;
+	}
+	
+	.tab-btn { 
+	flex: 1; 
+	text-align: center;
+	padding: 10px;
+	font-size: 14px; 
+	font-family: 'poppins', sans-serif;
+	background: none; 
+	border: none; 
+	cursor: pointer; 
+	color: silver;
+	font-weight: 600;
+	border-bottom: 3px solid transparent; 
+	margin-bottom: -2px;
+	transition: all 0.3s;
+	}
+	
+	.tab-btn.active {
+	color: tomato; 
+	border-bottom-color: tomato; 
+	}
+	
+	
+	.tab-panel { 
+	display: none;
+	}
+	
+	.tab-panel.active { 
+	display: block;
+	}
+	
+	.form-group {
+	margin-bottom: 18px; 
+	}
+	
+	.form-group label { 
+	display: block; 
+	font-size: 13px; 
+	color: dimgray; 
+	margin-bottom: 5px;
+	}
+	
+	.form-group input { 
+	width: 100%;
+	padding: 10px 14px;
+	border: 1px solid lightgray;
+	border-radius: 6px;
+	font-family: 'poppins', sans-serif; 
+	font-size: 14px;
+	transition: border 0.3s; 
+	}
+	
+	.form-group input:focus { 
+	outline: none; 
+	border-color: tomato; 
+	}
+	
+	.forgot-link { 
+	text-align: right;
+	display: block; 
+	font-size: 12px;
+	color: tomato; 
+	margin-top: -10px; 
+	margin-bottom: 16px;
+	cursor: pointer; 
+	}
+	
+	.forgot-link:hover { 
+	text-decoration: underline;
+	}
+	
+	.error-msg {
+	color: tomato;
+	font-size: 12px; 
+	margin-top: -12px;
+	margin-bottom: 10px; 
+	display: none; 
+	}
+	
+	.success-msg { 
+	color: green; 
+	font-size: 13px;
+	text-align: center; 
+	margin-top: 10px;
+	display: none; 
+	}
+	
+	.logged-in-box {
+	text-align: center;
+	}
+	
+	.user-avatar {
+	width: 80px;
+	height: 80px;
+	border-radius: 50%; 
+	background: radial-gradient(white, mistyrose);
+	border: 3px solid tomato;
+	display: flex;
+	align-items: center;
+	justify-content: center; 
+	margin: 0 auto 16px;
+	font-size: 32px; 
+	color: tomato; 
+	font-weight: 700;
+	}
+	
+	.logged-in-box h3 { 
+	font-size: 20px; 
+	color: #333;
+	margin-bottom: 4px; 
+	}
+	
+	.logged-in-box .user-email { 
+	font-size: 13px; 
+	color: silver;
+	margin-bottom: 20px;
+	}
+	
+	.account-menu {
+	margin: 20px 0;
+	text-align: left;
+	}
+	
+	.account-menu a { 
+	display: block;
+	padding: 12px 0; 
+	border-bottom: 1px solid whitesmoke;
+	font-size: 14px; 
+	color: dimgray; 
+	transition: all 0.3s;
+	}
+	
+	.account-menu a:hover { 
+	color: tomato; 
+	padding-left: 8px;
+	}
+	
+	.logout-btn { 
+	background: none;
+	border: 1px solid tomato;
+	color: tomato; 
+	padding: 8px 30px;
+	border-radius: 30px;
+	font-family: 'poppins', sans-serif; 
+	font-size: 14px;
+	cursor: pointer; 
+	transition: all 0.3s;
+	margin-top: 10px; 
+	}
+	
+	.logout-btn:hover { 
+	background: tomato; 
+	color: white;
+	}
+	
+	.row { 
+	display: flex; 
+	align-items:flex-start;
+	flex-wrap: wrap;
+	justify-content: space-around;
+	}
+	
+	.footer { 
+	background: black; 
+	color: darkgray; 
+	font-size: 14px; 
+	padding: 60px 0 20px;
+	}
+	
+	.footer p { 
+	color: darkgray;
+	}
+	
+	.footer h3 { 
+	color: white; 
+	margin-bottom: 20px;
+	}
+	
+	.footer-col-1 {
+	flex-basis: 30%;
+	min-width: 220px;
+	margin-bottom: 20px;
+	}
+	
+	.footer-col-2 { 
+	flex: 1;
+	text-align: center;
+	min-width: 220px;
+	margin-bottom: 20px;
+	}
+	
+	.footer-col-3, .footer-col-4 { 
+	flex-basis: 12%;
+	min-width: 150px;
+	text-align: center; 
+	margin-bottom: 20px;
+	}
+	
+	.footer-col-3 ul li, .footer-col-4 ul li { 
+	margin-bottom: 10px; 
+	}
+	
+	.footer-brand {
+	font-size: 28px;
+	font-weight: 700;
+	color: tomato;
+	letter-spacing: 2px;
+	display: block; 
+	margin-bottom: 14px;
+	}
+	
+	.footer hr { 
+	border: none; 
+	background: #2a2a2a; 
+	height: 1px;
+	margin: 20px 0;
+	}
+	
+	.copyright { 
+	text-align: center; 
+	font-size: 13px; 
+	}
+	
+	#toast { 
+	position: fixed;
+	bottom: 30px; 
+	right: 30px;
+	background: tomato;
+	color: white; 
+	padding: 12px 24px; 
+	border-radius: 30px; 
+	font-size: 14px;
+	display: none;
+	z-index: 9999; 
+	box-shadow: 0 4px 15px rgba(255,82,59,0.4);
+	}
+	
+	@media (max-width: 800px) {
+	
+	nav ul { 
+	position: absolute; 
+	top: 70px; 
+	left: 0; 
+	background: #222;
+	width: 100%; 
+	overflow: hidden; 
+	transition: max-height 0.5s;
+	z-index: 999;
+	}
+		nav ul li {
+		display: block;
+		margin: 12px 24px; 
+		}
+		nav ul li a {
+		color: white;
+		}
+		.menu-icon { 
+		display: block;
+		}
+	}
+	</style>
+</head>
+<body>
+
+<div id="toast"></div>
+
+<div class="container">
+	<div class="navbar">
+		<div class="logo">
+			<a href="index.html"><img src="https://sakibtai.github.io/Online-shopping-website/logo.png" alt="Red Store" width="125"></a>
+		</div>
+		<nav>
+			<ul id="MenuItems">
+				<li><a href="index.html">Home</a></li>
+				<li><a href="product.html">Products</a></li>
+				<li><a href="index.html#about">About</a></li>
+				<li><a href="index.html#contact">Contact</a></li>
+				<li><a href="account.html">Account</a></li>
+			</ul>
+		</nav>
+		<div class="cart-wrap">
+			<a href="cart.html"><img src="https://sakibtai.github.io/Online-shopping-website/cart.png" width="30" height="30" alt="Cart"></a>
+			<span id="cart-badge">0</span>
+		</div>
+		<img src="https://sakibtai.github.io/Online-shopping-website/menu.png" class="menu-icon" onclick="menutoggle()" alt="Menu">
+	</div>
+</div>
+
+<div class="account-page">
+	<div class="account-box" id="account-box"></div>
+</div>
+
+<div class="footer">
+	<div class="container">
+		<div class="row">
+			<div class="footer-col-1">
+				<h3>Red Store</h3>
+				<p>Our purpose is to sustainably make the pleasure and benefits of sports accessible to the many.</p>
+			</div>
+			<div class="footer-col-2">
+				<span class="footer-brand">RED STORE</span>
+				<p>Premium sportswear for athletes and fitness enthusiasts everywhere.</p>
+			</div>
+			<div class="footer-col-3">
+				<h3>Useful Links</h3>
+				<ul><li>Coupons</li><li>Blog Post</li><li>Return Policy</li><li>Join Affiliate</li></ul>
+			</div>
+			<div class="footer-col-4">
+				<h3>Follow Us</h3>
+				<ul><li>Facebook</li><li>Twitter</li><li>Instagram</li><li>YouTube</li></ul>
+			</div>
+		</div>
+		<hr>
+		<p class="copyright">&copy; 2026 Red Store. All rights reserved.</p>
+	</div>
+</div>
+
+<script>
+
+var cart = JSON.parse(localStorage.getItem("redstore_cart") || "[]");
+
+function showToast(msg) {
+	$("#toast").text(msg).fadeIn(300);
+	setTimeout(function() { $("#toast").fadeOut(400); }, 2500);
+}
+
+function updateCartBadge() {
+	var total = cart.reduce(function(s, i) { return s + i.qty; }, 0);
+	if (total > 0) { $("#cart-badge").text(total).css("display", "flex"); }
+	else { $("#cart-badge").hide(); }
+}
+
+function getUsers() { return JSON.parse(localStorage.getItem("redstore_users") || "[]"); }
+function saveUsers(u) { localStorage.setItem("redstore_users", JSON.stringify(u)); }
+function getCurrentUser() { return JSON.parse(localStorage.getItem("redstore_current_user") || "null"); }
+function setCurrentUser(u) { localStorage.setItem("redstore_current_user", JSON.stringify(u)); }
+
+function buildAuthForm() {
+	var html =
+		'<h2>My Account</h2>' +
+		'<p class="subtitle">Sign in or create a new account</p>' +
+		'<div class="tab-btns">' +
+			'<button class="tab-btn active" data-tab="login">Sign In</button>' +
+			'<button class="tab-btn" data-tab="register">Register</button>' +
+		'</div>' +
+		'<div class="tab-panel active" id="tab-login">' +
+			'<div class="form-group"><label>Email Address</label><input type="email" id="login-email" placeholder="Enter your email"></div>' +
+			'<p class="error-msg" id="login-email-err">Please enter a valid email.</p>' +
+			'<div class="form-group"><label>Password</label><input type="password" id="login-pass" placeholder="Enter your password"></div>' +
+			'<p class="error-msg" id="login-pass-err">Password is required.</p>' +
+			'<span class="forgot-link" id="forgot-link">Forgot password?</span>' +
+			'<button class="btn" id="login-btn">Sign In</button>' +
+			'<p class="error-msg" id="login-general-err" style="text-align:center;margin-top:8px;"></p>' +
+			'<p class="success-msg" id="login-success"></p>' +
+		'</div>' +
+		'<div class="tab-panel" id="tab-register">' +
+			'<div class="form-group"><label>Full Name</label><input type="text" id="reg-name" placeholder="Enter your full name"></div>' +
+			'<p class="error-msg" id="reg-name-err">Name is required.</p>' +
+			'<div class="form-group"><label>Email Address</label><input type="email" id="reg-email" placeholder="Enter your email"></div>' +
+			'<p class="error-msg" id="reg-email-err">Please enter a valid email.</p>' +
+			'<div class="form-group"><label>Password</label><input type="password" id="reg-pass" placeholder="Minimum 6 characters"></div>' +
+			'<p class="error-msg" id="reg-pass-err">Password must be at least 6 characters.</p>' +
+			'<div class="form-group"><label>Confirm Password</label><input type="password" id="reg-pass2" placeholder="Repeat your password"></div>' +
+			'<p class="error-msg" id="reg-pass2-err">Passwords do not match.</p>' +
+			'<button class="btn" id="register-btn">Create Account</button>' +
+			'<p class="success-msg" id="reg-success"></p>' +
+		'</div>';
+	$("#account-box").html(html);
+}
+
+function buildLoggedIn(user) {
+	var initials = user.name.split(" ").map(function(n) { return n[0]; }).join("").toUpperCase().slice(0,2);
+	var html =
+		'<div class="logged-in-box">' +
+			'<div class="user-avatar">' + initials + '</div>' +
+			'<h3>' + user.name + '</h3>' +
+			'<p class="user-email">' + user.email + '</p>' +
+			'<div class="account-menu">' +
+				'<a href="cart.html">My Orders</a>' +
+				'<a href="cart.html">My Cart</a>' +
+				'<a href="#">Wishlist</a>' +
+				'<a href="#">Saved Addresses</a>' +
+				'<a href="#">Account Settings</a>' +
+			'</div>' +
+			'<button class="logout-btn" id="logout-btn">Logout</button>' +
+		'</div>';
+	$("#account-box").html(html);
+}
+
+function renderAccount() {
+	var user = getCurrentUser();
+	if (user) { buildLoggedIn(user); } else { buildAuthForm(); }
+}
+
+$(document).on("click", ".tab-btn", function() {
+	$(".tab-btn").removeClass("active"); $(this).addClass("active");
+	$(".tab-panel").removeClass("active");
+	$("#tab-" + $(this).data("tab")).addClass("active");
+});
+
+$(document).on("click", "#login-btn", function() {
+	var email = $("#login-email").val().trim();
+	
+	var pass  = $("#login-pass").val().trim();
+	
+	var valid = true;
+	$(".error-msg").hide();
+	
+	if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { $("#login-email-err").show(); valid = false; }
+	if (!pass) { $("#login-pass-err").show(); valid = false; }
+	if (!valid) return;
+	
+	$(this).text("Signing in...");
+	
+	var doLogin = $.Deferred();
+	setTimeout(function() {
+		var found = getUsers().find(function(u) { return u.email === email && u.password === pass; });
+		if (found) { doLogin.resolve(found); } else { doLogin.reject(); }
+	}, 800);
+	doLogin.done(function(user) {
+		setCurrentUser({ name: user.name, email: user.email });
+		showToast("Welcome back, " + user.name + "!");
+		setTimeout(function() { renderAccount(); }, 600);
+	}).fail(function() {
+		$("#login-btn").text("Sign In");
+		$("#login-general-err").text("Incorrect email or password.").show();
+	});
+});
+
+$(document).on("click", "#register-btn", function() {
+	var name  = $("#reg-name").val().trim();
+	
+	var email = $("#reg-email").val().trim();
+	
+	var pass  = $("#reg-pass").val().trim();
+	
+	var pass2 = $("#reg-pass2").val().trim();
+	
+	var valid = true;
+	$(".error-msg").hide();
+	
+	if (!name) { $("#reg-name-err").show(); valid = false; }
+	if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { $("#reg-email-err").show(); valid = false; }
+	if (!pass || pass.length < 6) { $("#reg-pass-err").show(); valid = false; }
+	if (pass !== pass2) { $("#reg-pass2-err").show(); valid = false; }
+	if (!valid) return;
+	
+	$(this).text("Creating account...");
+	var doReg = $.Deferred();
+	setTimeout(function() {
+		var exists = getUsers().find(function(u) { return u.email === email; });
+		if (exists) { doReg.reject("email_taken"); }
+		else { doReg.resolve({ name:name, email:email, password:pass }); }
+	}, 900);
+	doReg.done(function(newUser) {
+		var users = getUsers(); users.push(newUser); saveUsers(users);
+		setCurrentUser({ name: newUser.name, email: newUser.email });
+		showToast("Welcome, " + newUser.name + "!");
+		setTimeout(function() { renderAccount(); }, 700);
+	}).fail(function(reason) {
+		$("#register-btn").text("Create Account");
+		if (reason === "email_taken") { $("#reg-email-err").text("This email is already registered.").show(); }
+	});
+});
+
+$(document).on("click", "#forgot-link", function() {
+	var email = $("#login-email").val().trim();
+	if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+		$("#login-email-err").text("Enter your email above first.").show(); return;
+	}
+	var doReset = $.Deferred();
+	setTimeout(function() { doReset.resolve(); }, 700);
+	doReset.done(function() {
+		$("#login-success").text("Reset link sent to " + email).show();
+		showToast("Reset link sent!");
+	});
+});
+
+$(document).on("click", "#logout-btn", function() {
+	localStorage.removeItem("redstore_current_user");
+	showToast("Logged out successfully.");
+	setTimeout(function() { renderAccount(); }, 600);
+});
+
+$(document).on("keypress", "#login-email, #login-pass", function(e) {
+	if (e.which === 13) { $("#login-btn").trigger("click"); }
+});
+$(document).on("keypress", "#reg-name, #reg-email, #reg-pass, #reg-pass2", function(e) {
+	if (e.which === 13) { $("#register-btn").trigger("click"); }
+});
+
+$(document).ready(function() { updateCartBadge(); renderAccount(); });
+
+var MenuItems = document.getElementById("MenuItems");
+MenuItems.style.maxHeight = "0px";
+function menutoggle() {
+	MenuItems.style.maxHeight = (MenuItems.style.maxHeight === "0px") ? "200px" : "0px";
+}
+
+</script>
+</body>
+</html>

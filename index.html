@@ -1,0 +1,746 @@
+<html>
+<head>
+	<title>Red Store | Online Shopping</title>
+	<meta name="viewport" content="width=device-width,initial-scale=1.0">
+	<script src="jquery-3_7_1_min.js"></script>
+	<style>
+	* {
+	margin: 0;
+	padding: 0;
+	box-sizing: border-box; }
+	
+	body {
+	font-family: 'poppins', sans-serif; }
+	
+	a { 
+	text-decoration: none;
+	color: dimgray; }
+	
+	p { 
+	color: dimgray; }
+	
+	.container { 
+	max-width: 1300px;
+	margin: auto;
+	padding: 0 25px; }
+	
+	.small-container { 
+	max-width: 1080px;
+	margin: auto;
+	padding: 0 25px; }
+	
+	ul { 
+	list-style: none; }
+
+	.navbar { 
+	display: flex;
+	align-items: center;
+	padding: 20px; }
+	
+	nav { 
+	flex: 1;
+	text-align: right; }
+	
+	nav ul { 
+	display: inline-block; }
+	
+	nav ul li { 
+	display: inline-block; 
+	margin-right: 20px; }
+	
+	nav ul li a { 
+	color: dimgray; }
+	
+	nav ul li a:hover { 
+	color: tomato; }
+	
+	.menu-icon { 
+	width: 28px; 
+	margin-left: 20px;
+	display: none; 
+	cursor: pointer; }
+	
+	.cart-wrap { 
+	position: relative; 
+	display: inline-block; }
+	
+	#cart-badge {
+		position: absolute; 
+		top: -8px; 
+		right: -8px;
+		background: tomato; 
+		color: white; 
+		font-size: 10px;
+		width: 18px; 
+		height: 18px; 
+		border-radius: 50%;
+		display: none; 
+		align-items: center; 
+		justify-content: center; 
+		font-weight: 700;
+	}
+
+	.btn {
+		display: inline-block; 
+		background: tomato; 
+		color: white;
+		padding: 8px 30px; 
+		margin: 30px 0; 
+		border-radius: 30px;
+		transition: background 0.5s;
+		border: none; 
+		cursor: pointer;
+		font-family: 'poppins', sans-serif; 
+		font-size: 14px;
+	}
+	
+	.btn:hover { 
+	background: saddlebrown; 
+	color: white; }
+
+	.row { 
+	display: flex; 
+	align-items: center; 
+	flex-wrap: wrap; 
+	justify-content: space-around; }
+	
+	.col-2 { 
+	flex-basis: 50%;
+	min-width: 300px; }
+	
+	.col-2 img { 
+	max-width: 100%; 
+	padding: 50px 0; }
+	
+	.col-2 h1 { 
+	font-size: 50px; 
+	line-height: 60px; 
+	margin: 25px 0; }
+	
+	.col-3 { 
+	flex-basis: 30%; 
+	min-width: 250px; 
+	margin-bottom: 30px; }
+	
+	.col-3 img { 
+	width: 100%; }
+	
+	.col-4 { 
+	flex-basis: 25%; 
+	padding: 10px; 
+	min-width: 200px;
+	margin-bottom: 50px; 
+	transition: transform 0.5s; 
+	cursor: pointer; }
+	
+	.col-4 img { 
+	width: 100%; }
+	
+	.col-4:hover { 
+	transform: translateY(-5px); }
+	
+	h4 { 
+	color: dimgray; font-weight: normal; 
+	margin: 8px 0 4px; }
+	
+	.col-4 p { 
+	font-size: 14px; }
+
+	.title { 
+	text-align: center;
+	margin: 0 auto 80px; 
+	position: relative; 
+	line-height: 60px; 
+	color: dimgray; }
+	
+	.title::after { 
+	content: ''; 
+	background: tomato; 
+	width: 80px; 
+	height: 5px; 
+	border-radius: 5px; 
+	position: absolute; 
+	bottom: 0; left: 50%; 
+	transform: translateX(-50%); }
+
+	.header { 
+	background: radial-gradient(white, mistyrose); }
+	
+	.header .row { 
+	margin-top: 70px; }
+
+	.categories { 
+	margin: 70px 0; }
+
+	.offer { 
+	background: radial-gradient(white, mistyrose); 
+	margin-top: 80px; 
+	padding: 30px 0; }
+	
+	.col-2 .offer-img { 
+	padding: 50px; }
+	
+	small { 
+	color: dimgray; }
+
+	.testimonial { 
+	padding-top: 100px; }
+	
+	.testimonial .col-3 { 
+	text-align: center; 
+	padding: 40px 20px; 
+	box-shadow: 0 0 20px rgba(0,0,0,0.1); 
+	cursor: pointer; 
+	transition: transform 0.5s; }
+	
+	.testimonial .col-3 img { 
+	width: 50px;
+	height: 50px; 
+	margin-top: 20px; 
+	border-radius: 50%; 
+	object-fit: cover; }
+	
+	.testimonial .col-3:hover { 
+	transform: translateY(-10px); }
+	
+	.col-3 p { 
+	font-size: 12px; 
+	margin: 12px 0; 
+	color: gray; }
+	
+	.testimonial .col-3 h3 { 
+	font-weight: 600; 
+	color: dimgray; 
+	font-size: 16px; }
+
+	.about { 
+	padding: 80px 0;
+	background: white; }
+	.about .col-2 img { 
+	padding: 20px 0; 
+	border-radius: 10px; }
+	
+	.about h2 { 
+	font-size: 36px; 
+	color: #333; 
+	margin-bottom: 16px; }
+	
+	.about p { 
+	font-size: 15px; 
+	line-height: 1.8; 
+	color: dimgray; 
+	margin-bottom: 14px; }
+	
+	.about-stats { 
+	display: flex; 
+	gap: 30px; 
+	margin-top: 30px; 
+	flex-wrap: wrap; }
+	
+	.stat-box { text-align: center; 
+	background: radial-gradient(white, mistyrose); 
+	border-radius: 10px; 
+	padding: 20px 30px; 
+	min-width: 110px; }
+	
+	.stat-box h3 { font-size: 28px; 
+	color: tomato; 
+	font-weight: 700; }
+	
+	.stat-box p { 
+	font-size: 13px; 
+	color: dimgray; 
+	margin: 0; }
+
+	.contact { 
+	padding: 80px 0; 
+	background: radial-gradient(white, mistyrose); }
+	
+	.contact h2 { text-align: center; 
+	font-size: 32px; 
+	color: #333; 
+	margin-bottom: 10px; }
+	
+	.contact .subtitle { 
+	text-align: center; 
+	color: gray; 
+	font-size: 14px;
+	margin-bottom: 50px; }
+	
+	.contact-form { 
+	background: white; 
+	padding: 40px; 
+	border-radius: 10px; 
+	box-shadow: 0 0 20px rgba(0,0,0,0.08); 
+	max-width: 600px; 
+	margin: 0 auto; }
+	
+	.form-group { 
+	margin-bottom: 20px; }
+	
+	.form-group label { 
+	display: block; 
+	font-size: 13px; 
+	color: dimgray; 
+	margin-bottom: 6px; }
+	
+	.form-group input, .form-group textarea { 
+	width: 100%; 
+	padding: 10px 14px; 
+	border: 1px solid lightgray; 
+	border-radius: 5px; 
+	font-family: 'poppins', sans-serif; 
+	font-size: 14px; 
+	transition: border 0.3s; }
+	
+	.form-group input:focus, .form-group textarea:focus { 
+	outline: none; 
+	border-color: tomato; }
+	
+	.form-group textarea { 
+	height: 120px; 
+	resize: vertical; }
+	
+	.contact-form .btn { 
+	width: 100%; text-align: center; 
+	margin: 10px 0 0; 
+	font-size: 15px;
+	padding: 12px; }
+	
+	#form-msg { text-align: center;
+	margin-top: 14px; 
+	font-size: 14px; 
+	display: none; }
+
+	.footer { 
+	background: black; 
+	color: darkgray; 
+	font-size: 14px; 
+	padding: 60px 0 20px; }
+	
+	.footer .row { 
+	align-items: flex-start; }
+	
+	.footer p { 
+	color: darkgray; }
+	
+	.footer h3 { 
+	color: white; 
+	margin-bottom: 20px; }
+	
+	.footer-col-1 { 
+	flex-basis: 30%; 
+	min-width: 220px; 
+	margin-bottom: 20px; }
+	
+	.footer-col-2 { 
+	flex: 1; 
+	text-align: center;
+	min-width: 220px; 
+	margin-bottom: 20px; }
+	
+	.footer-col-3, .footer-col-4 { 
+	flex-basis: 12%; 
+	min-width: 150px; 
+	text-align: center; 
+	margin-bottom: 20px; }
+	
+	.footer-col-3 ul li, .footer-col-4 ul li { 
+	margin-bottom: 10px; }
+	
+	.footer-brand { 
+	font-size: 28px; 
+	font-weight: 700; 
+	color: tomato; 
+	letter-spacing: 2px; 
+	display: block;
+	margin-bottom: 14px; }
+	
+	.footer hr { 
+	border: none; 
+	background: #2a2a2a;
+	height: 1px;
+	margin: 20px 0; }
+	
+	.copyright { 
+	text-align: center; 
+	font-size: 13px; }
+
+	#toast { 
+	position: fixed; 
+	bottom: 30px; 
+	right: 30px;
+	background: tomato; 
+	color: white; 
+	padding: 12px 24px; 
+	border-radius: 30px; 
+	font-size: 14px; 
+	display: none; 
+	z-index: 9999; 
+	box-shadow: 0 4px 15px rgba(255,82,59,0.4); }
+
+	.spinner-wrap { 
+	text-align: center; 
+	padding: 60px 0;
+	width: 100%; }
+	
+	.spinner { 
+	display: inline-block; 
+	width: 32px; 
+	height: 32px; 
+	border: 3px solid mistyrose; 
+	border-top-color: tomato; 
+	border-radius: 50%; 
+	animation: spin 0.8s linear infinite; }
+	
+	@keyframes spin { 
+	to { transform: rotate(360deg); } }
+
+	
+	@media (max-width: 600px) {.row { text-align: center; } .col-2, .col-3, .col-4 { flex-basis: 100%; } .about-stats { justify-content: center; } }
+	
+	@media (max-width: 800px) {
+		nav ul { position: absolute; 
+		top: 70px; 
+		left: 0;
+		background: #222; 
+		width: 100%; 
+		overflow: hidden;
+		transition: max-height 0.5s;
+		z-index: 999; }
+		
+		nav ul li { display: block;
+		margin: 12px 24px; }
+		
+		nav ul li a { color: white; }
+		.menu-icon { display: block; }
+	}
+	</style>
+</head>
+<body>
+
+<div id="toast"></div>
+
+<div class="header">
+<div class="container">
+	<div class="navbar">
+		<div class="logo">
+			<a href="index.html"><img src="https://sakibtai.github.io/Online-shopping-website/logo.png" alt="Red Store" width="125"></a>
+		</div>
+		<nav>
+			<ul id="MenuItems">
+				<li><a href="index.html">Home</a></li>
+				<li><a href="product.html">Products</a></li>
+				<li><a href="#about">About</a></li>
+				<li><a href="#contact">Contact</a></li>
+				<li><a href="account.html">Account</a></li>
+			</ul>
+		</nav>
+		<div class="cart-wrap">
+			<a href="cart.html"><img src="https://sakibtai.github.io/Online-shopping-website/cart.png" width="30" height="30" alt="Cart"></a>
+			<span id="cart-badge">0</span>
+		</div>
+		<img src="https://sakibtai.github.io/Online-shopping-website/menu.png" class="menu-icon" onclick="menutoggle()" alt="Menu">
+	</div>
+	<div class="row">
+		<div class="col-2">
+			<h1>Give Your Workout <br>A New Style!</h1>
+			<p>Success isn't always about greatness. It's about consistency. Consistent hard work gains success. Greatness will come.</p>
+			<a href="#featured" class="btn">Explore Now</a>
+		</div>
+		<div class="col-2">
+			<img src="https://sakibtai.github.io/Online-shopping-website/image1.png" alt="Hero">
+		</div>
+	</div>
+</div>
+</div>
+
+<div class="categories">
+	<div class="small-container">
+		<div class="row">
+			<div class="col-3"><img src="https://sakibtai.github.io/Online-shopping-website/category-1.jpg" alt="T-Shirts"></div>
+			<div class="col-3"><img src="https://sakibtai.github.io/Online-shopping-website/category-2.jpg" alt="Bottomwear"></div>
+			<div class="col-3"><img src="https://sakibtai.github.io/Online-shopping-website/category-3.jpg" alt="Hoodies"></div>
+		</div>
+	</div>
+</div>
+
+<div class="small-container" id="featured">
+	<h2 class="title">Featured Products</h2>
+	<div class="row" id="featured-row">
+		<div class="spinner-wrap"><div class="spinner"></div></div>
+	</div>
+	<h2 class="title">Latest Products</h2>
+	<div class="row" id="latest-row">
+		<div class="spinner-wrap"><div class="spinner"></div></div>
+	</div>
+</div>
+
+<div class="offer">
+	<div class="small-container">
+		<div class="row">
+			<div class="col-2">
+				<img src="https://sakibtai.github.io/Online-shopping-website/exclusive.png" class="offer-img" alt="Exclusive Offer">
+			</div>
+			<div class="col-2">
+				<p>Exclusively Available on Red Store</p>
+				<h1>Smart Band 4</h1>
+				<small>The Mi Smart Band 4 features a 39.9% larger AMOLED color full-touch display with adjustable brightness, so everything is clear as can be.</small><br>
+				<a href="product.html" class="btn">Buy Now</a>
+			</div>
+		</div>
+	</div>
+</div>
+
+<div class="testimonial">
+	<div class="small-container">
+		<h2 class="title">What Our Customers Say</h2>
+		<div class="row" id="testimonial-row"></div>
+	</div>
+</div>
+
+<div class="about" id="about">
+	<div class="small-container">
+		<div class="row">
+			<div class="col-2">
+				<img src="https://sakibtai.github.io/Online-shopping-website/image1.png" alt="About Red Store">
+			</div>
+			<div class="col-2">
+				<h2>About Red Store</h2>
+				<p>Red Store was founded with one simple mission — to make premium sportswear accessible to everyone. We believe that great style and great performance should never be a compromise.</p>
+				<p>Our collections are carefully designed for athletes, fitness enthusiasts, and anyone who wants to look good while staying active.</p>
+				<p>From T-shirts to hoodies to joggers — we have everything you need to elevate your workout wardrobe.</p>
+				<div class="about-stats" id="about-stats"></div>
+			</div>
+		</div>
+	</div>
+</div>
+
+<div class="contact" id="contact">
+	<div class="small-container">
+		<h2>Contact Us</h2>
+		<p class="subtitle">Have a question or feedback? We would love to hear from you.</p>
+		<div class="contact-form">
+			<div class="form-group">
+				<label>Your Name</label>
+				<input type="text" id="contact-name" placeholder="Enter your name">
+			</div>
+			<div class="form-group">
+				<label>Email Address</label>
+				<input type="email" id="contact-email" placeholder="Enter your email">
+			</div>
+			<div class="form-group">
+				<label>Subject</label>
+				<input type="text" id="contact-subject" placeholder="What is this about?">
+			</div>
+			<div class="form-group">
+				<label>Message</label>
+				<textarea id="contact-message" placeholder="Write your message here..."></textarea>
+			</div>
+			<button class="btn" id="send-btn" onclick="submitContact()">Send Message</button>
+			<p id="form-msg"></p>
+		</div>
+	</div>
+</div>
+
+<div class="footer">
+	<div class="container">
+		<div class="row">
+			<div class="footer-col-1">
+				<h3>Red Store</h3>
+				<p>Our purpose is to sustainably make the pleasure and benefits of sports accessible to the many.</p>
+			</div>
+			<div class="footer-col-2">
+				<span class="footer-brand">RED STORE</span>
+				<p>Premium sportswear for athletes and fitness enthusiasts everywhere.</p>
+			</div>
+			<div class="footer-col-3">
+				<h3>Useful Links</h3>
+				<ul>
+					<li>Coupons</li>
+					<li>Blog Post</li>
+					<li>Return Policy</li>
+					<li>Join Affiliate</li>
+				</ul>
+			</div>
+			<div class="footer-col-4">
+				<h3>Follow Us</h3>
+				<ul>
+					<li>Facebook</li>
+					<li>Twitter</li>
+					<li>Instagram</li>
+					<li>YouTube</li>
+				</ul>
+			</div>
+		</div>
+		<hr>
+		<p class="copyright">&copy; 2026 Red Store. All rights reserved.</p>
+	</div>
+</div>
+
+<script>
+
+var productsData = [
+	{ id:1,  name:"Red Printed T-shirt",  price:499,  rating:4, tag:"featured", img:"https://sakibtai.github.io/Online-shopping-website/product-1.jpg" },
+	{ id:2,  name:"HRX Black Shoes",    price:599,  rating:5, tag:"featured", img:"https://sakibtai.github.io/Online-shopping-website/product-2.jpg" },
+	{ id:3,  name:"Cargo Track Pants",         price:1299, rating:4, tag:"featured", img:"https://sakibtai.github.io/Online-shopping-website/product-3.jpg" },
+	{ id:4,  name:"Blue Polo T-shirt",     price:999,  rating:3, tag:"featured", img:"https://sakibtai.github.io/Online-shopping-website/product-4.jpg" },
+	{ id:19, name:"Mamba Sparx Shoes",    price:5499, rating:5, tag:"latest", img:"product-19.jpg" },
+	{ id:13, name:"Google smart watch",   price:3999, rating:4, tag:"latest", img:"product-13.jpg" },
+	{ id:7,  name:"3 Pair of socks",    price:1199, rating:3, tag:"latest",   img:"https://sakibtai.github.io/Online-shopping-website/product-7.jpg" },
+	{ id:8,  name:"Fossil Black Watch",    price:1499, rating:4, tag:"latest",   img:"https://sakibtai.github.io/Online-shopping-website/product-8.jpg" },
+	{ id:9,  name:"Athletic Watch",      price:399,  rating:5, tag:"latest",   img:"https://sakibtai.github.io/Online-shopping-website/product-9.jpg" },
+	{ id:10, name:"HRX Sprint Shoes",   price:1399, rating:4, tag:"latest",   img:"https://sakibtai.github.io/Online-shopping-website/product-10.jpg" },
+	{ id:16, name:"Loose Black Trouser",  price:1499, rating:5, tag:"latest", img:"product-16.jpg" },
+	{ id:15, name:"URBAN Grey T-shirt",   price:1299, rating:4, tag:"latest", img:"product-15.jpg" }
+];
+
+var testimonialsData = [
+	{ name:"Sean Parker", text:"Great quality athletic wear my T-shirts and track pants are super comfortable and perfect for workouts!", img:"https://sakibtai.github.io/Online-shopping-website/user-1.png" },
+	{ name:"Mike Smith",  text:"Loved the collection of shoes and watches, stylish and durable at a good price.", img:"https://sakibtai.github.io/Online-shopping-website/user-2.png" },
+	{ name:"Mabel Joe",   text:"Fast delivery and excellent fit this store is now my go-to for all sportswear needs!", img:"https://sakibtai.github.io/Online-shopping-website/user-3.png" }
+];
+
+var aboutStats = [
+	{ num:"20+", label:"Products" },
+	{ num:"15K+", label:"Customers" },
+	{ num:"4.8",  label:"Rating" }
+];
+
+var cart = JSON.parse(localStorage.getItem("redstore_cart") || "[]");
+
+function showToast(msg) {
+	$("#toast").text(msg).fadeIn(300);
+	setTimeout(function() { $("#toast").fadeOut(400); }, 2500);
+}
+
+function updateCartBadge() {
+	var total = cart.reduce(function(s, i) { return s + i.qty; }, 0);
+	if (total > 0) { $("#cart-badge").text(total).css("display", "flex"); }
+	else { $("#cart-badge").hide(); }
+}
+
+$(document).on("click", ".add-btn", function() {
+	var id    = parseInt($(this).data("id"));
+	
+	var name  = $(this).data("name");
+	
+	var price = parseFloat($(this).data("price"));
+	
+	var img   = $(this).data("img");
+	
+	var existing = cart.find(function(i) { return i.id === id; });
+	
+	if (existing) { existing.qty += 1; }
+	
+	else { cart.push({ id:id, name:name, price:price, img:img, qty:1 }); }
+	localStorage.setItem("redstore_cart", JSON.stringify(cart));
+	updateCartBadge();
+	showToast(name + " added to cart!");
+});
+
+function buildCard(p) {
+	return '<div class="col-4">' +
+		'<img src="' + p.img + '" alt="' + p.name + '">' +
+		'<h4>' + p.name + '</h4>' +
+		'<p>Rs. ' + p.price + '.00</p>' +
+		'<button class="btn add-btn" style="padding:6px 18px;margin:8px 0;font-size:13px;" ' +
+			'data-id="' + p.id + '" data-name="' + p.name + '" data-price="' + p.price + '" data-img="' + p.img + '">' +
+			'Add to Cart' +
+		'</button>' +
+	'</div>';
+}
+
+function loadFeatured(data) {
+	var featured = data.filter(function(p) { return p.tag === "featured"; });
+	
+	var html = "";
+	$.each(featured, function(i, p) { html += buildCard(p); });
+	$("#featured-row").html(html);
+}
+
+function loadLatest(data) {
+	var latest = data.filter(function(p) { return p.tag === "latest"; });
+	
+	var html = "";
+	$.each(latest, function(i, p) { html += buildCard(p); });
+	$("#latest-row").html(html);
+}
+
+function loadTestimonials(data) {
+	var html = "";
+	$.each(data, function(i, t) {
+		html += '<div class="col-3"><p>' + t.text + '</p><img src="' + t.img + '" alt="' + t.name + '"><h3>' + t.name + '</h3></div>';
+	});
+	$("#testimonial-row").html(html);
+}
+
+function loadAboutStats(data) {
+	var html = "";
+	$.each(data, function(i, s) {
+		html += '<div class="stat-box"><h3>' + s.num + '</h3><p>' + s.label + '</p></div>';
+	});
+	$("#about-stats").html(html);
+}
+
+function submitContact() {
+	var name    = $("#contact-name").val().trim();
+	
+	var email   = $("#contact-email").val().trim();
+	
+	var subject = $("#contact-subject").val().trim();
+	
+	var message = $("#contact-message").val().trim();
+	if (!name || !email || !subject || !message) {
+		$("#form-msg").text("Please fill in all fields.").css("color", "tomato").show();
+		return;
+	}
+	if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+		$("#form-msg").text("Please enter a valid email address.").css("color", "tomato").show();
+		return;
+	}
+	$("#send-btn").text("Sending...");
+	var sendForm = $.Deferred();
+	setTimeout(function() { sendForm.resolve(); }, 1000);
+	sendForm.done(function() {
+		$("#form-msg").text("Thank you " + name + "! Your message has been sent.").css("color", "green").show();
+		$("#contact-name, #contact-email, #contact-subject, #contact-message").val("");
+		$("#send-btn").text("Send Message");
+		showToast("Message sent!");
+	});
+}
+
+$(document).ready(function() {
+	localStorage.setItem("redstore_all", JSON.stringify(productsData));
+	loadFeatured(productsData);
+	loadLatest(productsData);
+
+	var ft = $.Deferred();
+	setTimeout(function() { ft.resolve(testimonialsData); }, 700);
+	ft.done(function(data) { loadTestimonials(data); });
+
+	var fs = $.Deferred();
+	setTimeout(function() { fs.resolve(aboutStats); }, 400);
+	fs.done(function(data) { loadAboutStats(data); });
+
+	updateCartBadge();
+});
+
+var MenuItems = document.getElementById("MenuItems");
+MenuItems.style.maxHeight = "0px";
+function menutoggle() {
+	MenuItems.style.maxHeight = (MenuItems.style.maxHeight === "0px") ? "200px" : "0px";
+}
+
+$(document).on("click", 'a[href^="#"]', function(e) {
+	var target = $($(this).attr("href"));
+	if (target.length) {
+		e.preventDefault();
+		$("html,body").animate({ scrollTop: target.offset().top - 70 }, 600);
+		MenuItems.style.maxHeight = "0px";
+	}
+});
+
+</script>
+</body>
+</html>
